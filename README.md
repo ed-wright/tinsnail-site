@@ -14,6 +14,14 @@ The website of the game Tin Snail for iPhone and Mac, https://tin-snail.com, ser
 - Nothing is loaded from other servers: the privacy page says so.
 - Name the App Store and the Epic Games Store alike, also when links to buy the game come.
 
+## The newest build for testers
+
+`testflight/newest.json` holds one number, the newest build that testers can have. The game from TestFlight reads it at each start and says "New version ready" when it is higher than its own.
+
+- Raise it only once the testers' group has the build in TestFlight.
+- Before a build goes to Apple's review, set it no higher than that build, and leave it there until the review is over.
+- Its address must stay, because games that are out ask for it.
+
 ## The other pages
 
 Change the date at the top of `privacy/index.html` whenever that page changes.
