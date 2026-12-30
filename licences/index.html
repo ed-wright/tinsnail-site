@@ -27,7 +27,13 @@
 <h2>The line of Brands Hatch</h2>
 <p>The <a href="lines/brands.json">line of Brands Hatch</a> comes from <a href="https://github.com/TUMFTM/racetrack-database">racetrack-database</a>, by the Institute of Automotive Technology of the Technical University of Munich (TUMFTM). It and our changed copy are covered by the <a href="texts/lgpl-3.0.txt">GNU Lesser General Public License, version 3</a>, which adds to the <a href="texts/gpl-3.0.txt">GNU General Public License, version 3</a>. There is no warranty for it. Its makers took it from OpenStreetMap, so the part above holds for it too.</p>
 <p>What we changed in 2026: we kept only the points of the middle of the road and left out its widths. We turned them into metres east and south of a point on the start line, rounded to whole metres. We added estimated heights at some points.</p>
-<p>You may replace this line in your copy of the game with your own version, and take the game apart as far as you need to make it work. Write to <a href="mailto:support@tin-snail.com">support@tin-snail.com</a> if you’d like help with that.</p>
+<p>You may replace this line in your copy of the game with your own version, and take the game apart as far as you need to make it work. On a Mac:</p>
+<ol>
+<li>Copy <a href="lines/brands.json">brands.json</a> and change the copy. Keep its name and its form: “line” holds the points of the middle of the road in the order in which they are driven, and “heights” the height at some places, each as [east, south, height].</li>
+<li>In the Finder, choose Go, then Go to Folder, and enter <code>~/Library/Application Support/Epic/TinSnail/Saved</code>. Make a folder called Lines there and put your brands.json in it. Don’t change the files inside the game, because the Mac may then refuse to open it.</li>
+<li>Start the game again. The cars now drive on your line. The road you see is a finished model and stays as it was.</li>
+</ol>
+<p>To go back, take your file out again. If you’d like help, write to <a href="mailto:support@tin-snail.com">support@tin-snail.com</a>.</p>
 
 <h2>Other circuits</h2>
 <p>Silverstone, Spa-Francorchamps, Monza, Monaco, the Nürburgring, Zandvoort and Interlagos follow lines from <a href="https://github.com/bacinger/f1-circuits">f1-circuits</a> by Tomislav Bacinger, under the <a href="texts/f1-circuits-mit.txt">MIT licence</a>.</p>
