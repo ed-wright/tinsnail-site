@@ -9,7 +9,7 @@ The website of the game Tin Snail for iPhone and Mac, https://tin-snail.com, ser
 
 - No picture shows the garage page with a number on its wall, because that page is being rebuilt.
 - Every picture shows the invented teams and sponsors of version 2.6.0. Older pictures show real logos and must not be used.
-- `assets/hero-wide.webp` and `hero-tall.webp` are rendered in the game's workshop studio (`unreal/Art/workshop/render` of the game) with the headline painted on the wall. The same words are in the page's `h1` for those who can't see the picture.
+- `assets/hero-wide.webp` and `hero-tall.webp` are rendered in the game's workshop (`unreal/Art/workshop/room` of the game) with the headline painted on the wall. The same words are in the page's `h1` for those who can't see the picture.
 - `assets/cars/` are the game's paddock pictures, by number (`42b` is the second car 42), `assets/circuits/` its table models by the circuit's id. Names, texts and lengths come from `Content/Data/Menus.json`.
 - Nothing is loaded from other servers: the privacy page says so.
 - Name the App Store and the Epic Games Store alike, also when links to buy the game come.
