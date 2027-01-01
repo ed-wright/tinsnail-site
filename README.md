@@ -13,17 +13,16 @@ The website of the game Tin Snail for iPhone and Mac, https://tin-snail.com, ser
 - Nothing is loaded from other servers: the privacy page says so.
 - Name the App Store and the Epic Games Store alike, also when links to buy the game come.
 
-## Before the launch page goes live
+## When the game comes out
 
-Merge it only when Ed says so, and when `grep -n "TO FILL" index.html` finds nothing:
+Until then the front page says "Coming to iPhone and Mac", without a date, store buttons or a film. Commit 771816c, the first one of pull request 6, has the page with all of that in place, each spot marked `TO FILL`: take the pieces from there. Change the page only when Ed says so.
 
-1. The two store addresses, in the top picture and under "Get Tin Snail". They point at `#get` until then. Leave out a store that isn't open yet, or say "Coming to" it.
-2. The film, `assets/film.mp4`, in place of "The film goes here", and a still of it as `film.webp` and `film-s.webp`.
+1. The two store buttons, in the top picture and under "Get Tin Snail", with their addresses. Leave out a store that isn't open yet, or say "Coming to" it. The button's styles (`.stores`, `.apple`, `.epic`) are still in `home.css`.
+2. The film as `assets/film.mp4` in a section of its own below the top picture, with a still of it as poster, and "Film" in the menu. Its styles and the placeholder picture are in that commit.
 3. Pictures from the build that is sold, in place of `pack`, `dusk` and the four `race-` pictures. Which ones: `website-marketing/launch/pictures-wanted.md` in the project's files.
-4. The support page with the iPhone 13 Pro and newer: `app-store/release-2.6.0/support.html` in the project's files. The front page already names them.
-5. Every claim once more against the build that is sold.
+4. Every claim once more against the build that is sold, and the words "Coming to" in the page's descriptions at the top of the file.
 
-`assets/app-store.svg` is Apple's own badge. Apple wants it first in the row, once on a page, unchanged and at least 40 px high. Epic's button is our own, as large, without Epic's logo.
+`assets/app-store.svg` is Apple's own badge. Apple wants it first in the row, once on a page, unchanged and at least 40 px high, and only once the game can be had there. Epic's button is our own, as large, without Epic's logo.
 
 ## The newest build for testers
 
