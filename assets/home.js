@@ -31,7 +31,7 @@
 
   choose('.tiles', (car) => {
     const at = 'assets/cars/' + car.pic;
-    show($('car'), at + '.webp', `${at}-s.webp 800w, ${at}.webp 1600w`, `Car ${car.n} of ${car.team} in the paddock`);
+    show($('car'), at + '.webp', `${at}-s.webp 800w, ${at}.webp 1600w`, `Car ${car.n} of ${car.team} in the workshop`);
     $('team').textContent = car.team;
     $('who').textContent = car.who;
   });
