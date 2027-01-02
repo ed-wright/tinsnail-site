@@ -26,3 +26,13 @@ export function looser(oldLevels, levels, oldSite, site) {
     ...gone(site.httpOnly ?? [], oldSite.httpOnly ?? []).map((x) => `site.json lets another address go without https: ${x}`),
   ];
 }
+
+const date = /Last changed on ([^.<]+)/;
+const words = (html) => html.match(/<main[\s\S]*<\/main>/)?.[0].replace(date, '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ');
+const inLondon = (day) => day.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/London' });
+
+// The words of a page are new and its date is not, unless that date is today's.
+export function dateIsStale(was, now, today = new Date()) {
+  const says = now.match(date)?.[1].trim();
+  return !!says && words(was) !== words(now) && was.match(date)?.[1].trim() === says && says !== inLondon(today);
+}

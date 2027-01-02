@@ -4,7 +4,7 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { audit, checks } from './audit.mjs';
-import { compare, looser } from './ratchet.mjs';
+import { compare, dateIsStale, looser } from './ratchet.mjs';
 
 const site = { origin: 'https://example.com', company: ['Example Ltd'], policies: ['/privacy.html'], oldPictures: ['e3b0c44298fc1c14'] };
 
@@ -91,4 +91,10 @@ assert.equal(count({ checks: ['a'] }), 1);
 assert.equal(count({ axeRules: 9 }), 1);
 assert.equal(looser(level, level, site, site).length, 0);
 assert.equal(looser(level, { ...level, known: ['x', 'y'] }, site, { ...site, company: [], httpOnly: ['y.com'] }).length, 3);
+const dated = (words, day) => `<main><p>Last changed on ${day}.</p><p>${words}</p></main>`;
+const noon = new Date('2027-01-02T12:00:00Z');
+assert.equal(dateIsStale(dated('Old', '1 January 2027'), dated('New', '1 January 2027'), noon), true);
+assert.equal(dateIsStale(dated('Old', '1 January 2027'), dated('New', '2 January 2027'), noon), false);
+assert.equal(dateIsStale(dated('Old', '2 January 2027'), dated('New', '2 January 2027'), noon), false);
+assert.equal(dateIsStale(dated('Old', '1 January 2027'), dated('Old', '1 January 2027'), noon), false);
 console.log(`All ${Object.keys(checks).length} checks catch their fault, a sound page passes, and the ratchet holds.`);
