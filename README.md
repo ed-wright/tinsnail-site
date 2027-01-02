@@ -4,7 +4,8 @@ The website of the game Tin Snail for iPhone and Mac, https://tin-snail.com, ser
 
 - `index.html` with `assets/home.css` and `assets/home.js` is the front page, which shows the game to people. It is the Marketing URL at Apple.
 - `404.html` is what GitHub Pages shows for an address that isn't there.
-- `support/`, `privacy/` and `licences/` share `assets/style.css`. Apple and Epic link to them, so their addresses must stay.
+- `accessibility/` says how far the site meets the standard. It has to stay true: after a larger change, go through the pages by hand and change its date.
+- `support/`, `privacy/`, `accessibility/` and `licences/` share `assets/style.css`. Apple and Epic link to them, so their addresses must stay.
 
 ## The checks
 
