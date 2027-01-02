@@ -1,6 +1,6 @@
 # Tin Snail site
 
-The website of the game Tin Snail for iPhone and Mac, https://tin-snail.com, served by GitHub Pages from the branch `main`. Plain HTML, nothing to build.
+The website of the game Tin Snail for iPhone and Mac, https://tin-snail.com, served by GitHub Pages from the branch `main` once the checks have passed. Plain HTML, nothing to build.
 
 - `index.html` with `assets/home.css` and `assets/home.js` is the front page, which shows the game to people. It is the Marketing URL at Apple.
 - `404.html` is what GitHub Pages shows for an address that isn't there.
