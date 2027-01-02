@@ -6,6 +6,6 @@
     "50 Thistle Grove, Welwyn Garden City, England, AL7 4AN",
     "support@tin-snail.com"
   ],
-  "policies": ["/privacy/"],
+  "policies": ["/privacy/", "/accessibility/"],
   "httpOnly": ["mocap.cs.cmu.edu"]
 }
