@@ -6,6 +6,13 @@ The website of the game Tin Snail for iPhone and Mac, https://tin-snail.com, ser
 - `404.html` is what GitHub Pages shows for an address that isn't there.
 - `support/`, `privacy/` and `licences/` share `assets/style.css`. Apple and Epic link to them, so their addresses must stay.
 
+## The checks
+
+GitHub checks every page at each change: accessibility, the company's details, no cookies, nothing from other servers, no dead links. Run them before you push: `cd checks && npm ci && npm run check`. They only get stricter: `checks/README.md` says how.
+
+- Sizes of text are in `rem`, so that text follows the size that readers have set.
+- Each page has a content security policy in its head. A page with a script needs `script-src 'self'` in it, and a script or a style never goes into the page itself.
+
 ## The front page
 
 - Every picture shows the invented teams and sponsors of version 2.6.0. Older pictures show real logos and must not be used.
