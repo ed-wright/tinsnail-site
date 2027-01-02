@@ -31,7 +31,7 @@ for (const page of findPages(root)) {
   const path = (page + (page.endsWith('/') ? 'index.html' : '')).slice(1);
   const was = onMain(path);
   const now = readFileSync(join(root, path), 'utf8');
-  if (was && dateIsStale(was, now)) problems.push(`${page} has changed, but its date hasn't. Change "Last changed on".`);
+  if (was && dateIsStale(was, now)) problems.push(`${page} has changed, but its date isn't newer. Change "Last changed on".`);
 }
 
 const { faults, measured } = await audit(root, site);

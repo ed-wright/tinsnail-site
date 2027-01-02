@@ -97,4 +97,7 @@ assert.equal(dateIsStale(dated('Old', '1 January 2027'), dated('New', '1 January
 assert.equal(dateIsStale(dated('Old', '1 January 2027'), dated('New', '2 January 2027'), noon), false);
 assert.equal(dateIsStale(dated('Old', '2 January 2027'), dated('New', '2 January 2027'), noon), false);
 assert.equal(dateIsStale(dated('Old', '1 January 2027'), dated('Old', '1 January 2027'), noon), false);
+assert.equal(dateIsStale(dated('Old', '1 January 2027'), dated('New', '31 December 2026'), noon), true, 'an older date is no new date');
+assert.equal(dateIsStale(dated('Old', '1 January 2027'), dated('New', 'a fine day'), noon), true);
+assert.equal(dateIsStale(dated('Old', '1 January 2027'), '<main><p>Old</p></main>', noon), true, 'a date may not vanish');
 console.log(`All ${Object.keys(checks).length} checks catch their fault, a sound page passes, and the ratchet holds.`);
