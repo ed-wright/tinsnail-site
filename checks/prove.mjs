@@ -40,6 +40,7 @@ p { font-size: 16px; }
 .wide { width: 900px; }
 .cut { height: 20px; overflow: hidden; line-height: 20px; }
 :focus { outline: none; }
+a:focus { outline: 3px solid #ffe; }
 button { appearance: none; border: 1px solid; background: #fff; color: #000; forced-color-adjust: none; }
 @keyframes go { to { translate: 100px; } }
 .goes { animation: go 60s infinite; }

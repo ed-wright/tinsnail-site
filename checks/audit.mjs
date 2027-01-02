@@ -21,6 +21,7 @@ export const checks = {
   'text-size': 'Text follows the size that readers set in their browser, and still fits',
   'text-spacing': 'Nothing is cut off when readers widen the spacing of text',
   keyboard: 'The keyboard reaches every link and button, and shows where it is',
+  'focus-contrast': 'The mark around the chosen link stands out from what is behind it',
   motion: 'Lasting motion can be stopped, and is off for readers who ask for less',
   'forced-colours': 'The chosen button can be told from the others in high contrast mode',
   'without-script': 'The words are there without JavaScript',
@@ -274,7 +275,7 @@ export async function audit(folder, site, only) {
         else if (/https?:|\*|unsafe-eval|(script|style)-src [^;]*'unsafe-inline'/.test(facts.policy)) add('content-policy', 'too loose', facts.policy);
         else if (!facts.policyFirst) add('content-policy', 'comes after the first file');
         for (const part of site.company) if (!words(facts.text).includes(part)) add('company', part);
-        for (const policy of site.policies) if (path !== policy && !facts.resolved.some((l) => l.replace(origin, '').split('#')[0] === policy || l.startsWith(policy))) add('policies', policy);
+        for (const policy of site.policies) if (path === policy.split('#')[0] ? policy.includes('#') && !source.includes(`id="${policy.split('#')[1]}"`) : !facts.resolved.some((l) => l.replace(origin, '').split('#')[0] === policy || l.replace(origin, '') === policy || l.startsWith(policy))) add('policies', policy);
 
         const check = (link, from) => {
           if (/^(mailto|tel|data):/.test(link)) return;
@@ -333,11 +334,20 @@ export async function audit(folder, site, only) {
             const style = getComputedStyle(e);
             const box = e.getClientRects()[0];
             const top = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2);
-            return { stop: e.dataset.stop, name: nameOf(e), marked: style.outlineStyle !== 'none' && parseFloat(style.outlineWidth) >= 2, seen: !!top && (e.contains(top) || top.contains(e)) };
+            // The nearest colour behind the mark, against the mark itself.
+            let behind = e.parentElement;
+            while (behind && /, 0\)$|transparent/.test(getComputedStyle(behind).backgroundColor)) behind = behind.parentElement;
+            const light = (color) => {
+              const [r, g, b] = color.match(/[\d.]+/g).map((v) => ((v /= 255) <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+              return 0.2126 * r + 0.7152 * g + 0.0722 * b + 0.05;
+            };
+            const [a, b] = [light(style.outlineColor), light(behind ? getComputedStyle(behind).backgroundColor : 'rgb(255, 255, 255)')];
+            return { ratio: Math.max(a, b) / Math.min(a, b), stop: e.dataset.stop, name: nameOf(e), marked: style.outlineStyle !== 'none' && parseFloat(style.outlineWidth) >= 2, seen: !!top && (e.contains(top) || top.contains(e)) };
           });
           if (!at) continue;
           reached.add(at.stop);
           if (!at.marked) add('keyboard', at.name, 'no outline when chosen');
+          if (at.marked && at.ratio < 3) add('focus-contrast', at.name, `${at.ratio.toFixed(2)} to 1`);
           if (!at.seen) add('keyboard', at.name, 'out of sight when chosen');
         }
         all.forEach((name, i) => reached.has(String(i)) || add('keyboard', name, 'not reached'));
