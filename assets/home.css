@@ -124,6 +124,7 @@ h3 { font: 400 32px/1.1 Title, Impact, sans-serif; }
 
 footer { background: var(--deep); padding: 34px 0 48px; font-size: 15px; color: #c9c6b8; }
 footer p + p { margin-top: 12px; }
+footer .brand { font-size: 18px; font-weight: 700; color: #fff; }
 .links { display: flex; flex-wrap: wrap; gap: 4px 28px; max-width: none; color: var(--cream); font-weight: 700; }
 .links a { padding: 8px 0; }
 
