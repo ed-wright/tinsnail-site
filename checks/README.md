@@ -17,4 +17,4 @@ Every page of this site is opened in a browser and checked for faults that shut 
 
 **A new site** takes this folder and `.github/workflows/site.yml` as they are, its own `site.json`, and no `levels.json`: the first `npm run tighten` writes one. In the repository's settings, under Pages, the source has to be "GitHub Actions", or GitHub publishes without waiting for the checks. This folder in `tinsnail-site` is the one that the other sites copy: change a check here first.
 
-GitHub stops the weekly run when nothing has changed in the repository for 60 days. It writes an email before, with a button to go on.
+GitHub stops the weekly run when nothing has changed in the repository for 60 days. It can be started again under Actions.
