@@ -2,6 +2,7 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tin Snail: race the 2CV on iPhone and Mac</title>
 <meta name="description" content="Two cylinders. Flat out. Tin Snail is a circuit racing game about the 2CV, coming to iPhone and Mac: 24 club cars, 15 circuits, up to 30 on the grid and a mechanic called Mo.">
@@ -91,8 +92,8 @@
 <button type="button" aria-pressed="false" aria-label="Car 41, Team Two Slugs" data-pic="41" data-n="41" data-ad="Sponsored by Tin Snail. No slugs were paid." data-team="Team Two Slugs" data-who="Lars Holmgard" style="--c:#f87b1b">41</button>
 <button type="button" aria-pressed="false" aria-label="Car 55, Fennimore Motorsport" data-pic="55" data-n="55" data-ad="Sponsored by Tin Snail. They asked nicely." data-team="Fennimore Motorsport" data-who="Dottie Fennimore and Walt Fennimore" style="--c:#d81c28">55</button>
 <button type="button" aria-pressed="false" aria-label="Car 21, Phut Racing" data-pic="21" data-n="21" data-ad="Sponsored by Gooey Stickers. Stuck on, mostly straight." data-team="Phut Racing" data-who="Clem Splintworth and Hugo Marsh" style="--c:#f0f0ed">21</button>
-<button type="button" aria-pressed="false" aria-label="Car 42, Fairly Unlikely" data-pic="42" data-n="42" data-ad="Sponsored by Slippery Trail Oil. If it isn’t leaking, it’s empty." data-team="Fairly Unlikely" data-who="Dexter Moon" style="--c:#f1f1ee">42</button>
-<button type="button" aria-pressed="false" aria-label="Car 42, Fairly Unlikely" data-pic="42b" data-n="42" data-ad="Sponsored by Tin Snail. Yes, there are two number 42s." data-team="Fairly Unlikely" data-who="Basil Thorne" style="--c:#246fc4">42</button>
+<button type="button" aria-pressed="false" aria-label="Car 42, Fairly Unlikely, Dexter Moon" data-pic="42" data-n="42" data-ad="Sponsored by Slippery Trail Oil. If it isn’t leaking, it’s empty." data-team="Fairly Unlikely" data-who="Dexter Moon" style="--c:#f1f1ee">42</button>
+<button type="button" aria-pressed="false" aria-label="Car 42, Fairly Unlikely, Basil Thorne" data-pic="42b" data-n="42" data-ad="Sponsored by Tin Snail. Yes, there are two number 42s." data-team="Fairly Unlikely" data-who="Basil Thorne" style="--c:#246fc4">42</button>
 <button type="button" aria-pressed="false" aria-label="Car 49, QP Racing" data-pic="49" data-n="49" data-ad="Sponsored by One Foot Tyres. All the grip a snail needs." data-team="QP Racing" data-who="Quentin Pike and Pablo Reeve" style="--c:#5a616a">49</button>
 <button type="button" aria-pressed="false" aria-label="Car 79, Team Hedgerow End" data-pic="79" data-n="79" data-ad="Sponsored by Hedgerow End. Where the last corner went wrong." data-team="Team Hedgerow End" data-who="Silas Rowan" style="--c:#596675">79</button>
 <button type="button" aria-pressed="false" aria-label="Car 97, Team Wonky" data-pic="97" data-n="97" data-ad="Sponsored by Wonky. For pictures that hang nearly straight." data-team="Team Wonky" data-who="Conrad Vale and Ned Hathersage" style="--c:#3a4357">97</button>
@@ -117,7 +118,7 @@
 </div>
 <div class="list">
 <h2>Fifteen circuits</h2>
-<ul>
+<ul role="list">
 <li><button type="button" aria-pressed="true" data-pic="brands" data-place="Kent, England" data-about="Blind plunge at Paddock Hill, then a climb to Druids and out through the woods." data-km="3.9 km, or 2.4 miles">Brands Hatch</button></li>
 <li><button type="button" aria-pressed="false" data-pic="brandsindy" data-place="Kent, England" data-about="The short lap. Paddock Hill, Druids and straight back round Clark Curve, with hardly a moment to breathe." data-km="1.9 km, or 1.2 miles">Brands Hatch Indy</button></li>
 <li><button type="button" aria-pressed="false" data-pic="silverstone" data-place="Northamptonshire, England" data-about="An old airfield: wide, flat and fast, with the Maggotts and Becketts esses." data-km="5.9 km, or 3.7 miles">Silverstone</button></li>
@@ -176,7 +177,7 @@
 <section class="programme" id="sponsors">
 <div class="in">
 <h2>A word from our sponsors</h2>
-<ul>
+<ul role="list">
 <li><img src="assets/brands/slowcoach.webp" width="600" height="400" loading="lazy" alt="Slowcoach Tours"><p>Seven days in Wales. Nine if we stop.</p></li>
 <li><img src="assets/brands/slowly-does-it.webp" width="600" height="400" loading="lazy" alt="Slowly Does It Insurance"><p>You crash. We sigh. Forms follow.</p></li>
 <li><img src="assets/brands/eventually.webp" width="600" height="400" loading="lazy" alt="Eventually Brakes"><p>You will stop.</p></li>

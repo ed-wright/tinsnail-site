@@ -2,15 +2,15 @@
 :root { color-scheme: light dark; --ink: #14181a; --soft: #555b5f; --page: #fff; --line: #dfe2e4; --link: #0a58ca; }
 @media (prefers-color-scheme: dark) { :root { --ink: #f1f2f2; --soft: #a9b0b4; --page: #14181a; --line: #343a3e; --link: #ffd21f; } }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--page); color: var(--ink); font: 17px/1.6 system-ui, -apple-system, sans-serif; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 1.0625rem/1.6 system-ui, -apple-system, sans-serif; }
 header { background: #ffd21f; }
 nav, main, footer { max-width: 720px; margin: 0 auto; padding: 0 20px; }
 nav { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; padding-top: 12px; padding-bottom: 12px; }
 nav a { color: #14181a; padding: 10px 0; }
-nav .home { display: flex; align-items: center; gap: 10px; margin-right: auto; font: 26px/1 Archivo, sans-serif; text-decoration: none; }
+nav .home { display: flex; align-items: center; gap: 10px; margin-right: auto; font: 1.625rem/1 Archivo, sans-serif; text-decoration: none; }
 nav img { width: 44px; height: 44px; display: block; }
-h1 { font: 44px/1.1 Archivo, sans-serif; margin: 36px 0 12px; }
-h2 { font-size: 21px; line-height: 1.3; margin: 34px 0 6px; }
+h1 { font: 2.75rem/1.1 Archivo, sans-serif; margin: 36px 0 12px; }
+h2 { font-size: 1.3125rem; line-height: 1.3; margin: 34px 0 6px; }
 p, ul, ol { margin: 0 0 14px; }
 ul, ol { padding-left: 22px; }
 li { margin-bottom: 6px; }
@@ -18,4 +18,9 @@ a { color: var(--link); overflow-wrap: anywhere; }
 .soft { color: var(--soft); }
 .wide { display: block; width: 100%; height: auto; border-radius: 12px; margin: 28px 0 0; }
 .contact { border: 2px solid #ffd21f; border-radius: 12px; padding: 16px 20px 4px; margin: 24px 0; }
-footer { border-top: 1px solid var(--line); margin-top: 44px; padding-top: 18px; padding-bottom: 40px; font-size: 14px; color: var(--soft); }
+footer { border-top: 1px solid var(--line); margin-top: 44px; padding-top: 18px; padding-bottom: 40px; font-size: 0.875rem; color: var(--soft); }
+code { overflow-wrap: anywhere; }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+nav :focus-visible { outline-color: #14181a; }
+.skip:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip:focus { position: absolute; z-index: 1; left: 16px; top: 12px; padding: 10px 16px; background: #14181a; color: #fff; outline-color: #14181a; }

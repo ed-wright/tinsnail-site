@@ -1,0 +1,11 @@
+{
+  "origin": "https://tin-snail.com",
+  "company": [
+    "ZeroOhm Ltd",
+    "registered in England and Wales, number 17661171",
+    "50 Thistle Grove, Welwyn Garden City, England, AL7 4AN",
+    "support@tin-snail.com"
+  ],
+  "policies": ["/privacy/"],
+  "httpOnly": ["mocap.cs.cmu.edu"]
+}

@@ -50,4 +50,20 @@
     show($('wx'), at + '.webp', `${at}-s.webp 900w, ${at}.webp 1800w`, sky.alt);
     $('wxsay').textContent = sky.say;
   });
+
+  // Gerald crawls for 24 minutes, so whoever is distracted by it can stop him. For those who ask for less motion he never starts.
+  const gerald = document.querySelector('.gerald');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const stop = document.createElement('button');
+  stop.type = 'button';
+  stop.dataset.stopsMotion = '';
+  stop.textContent = 'Stop the snail';
+  stop.addEventListener('click', () => {
+    stop.textContent = gerald.classList.toggle('rests') ? 'Let the snail go on' : 'Stop the snail';
+  });
+  const showStop = () => (stop.hidden = calm.matches);
+  calm.addEventListener('change', showStop);
+  showStop();
+  gerald.classList.add('crawls');
+  document.querySelector('.by .in').append(stop);
 }
