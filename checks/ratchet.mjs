@@ -22,7 +22,7 @@ export function compare(old, now) {
 export function looser(oldLevels, levels, oldSite, site) {
   return [
     ...compare(oldLevels, levels).worse.map((x) => 'levels.json is looser than on main. ' + x),
-    ...['company', 'policies'].flatMap((k) => gone(oldSite[k], site[k]).map((x) => `site.json no longer asks for: ${x}`)),
+    ...['company', 'policies', 'oldPictures'].flatMap((k) => gone(oldSite[k] ?? [], site[k] ?? []).map((x) => `site.json no longer asks for: ${x}`)),
     ...gone(site.httpOnly ?? [], oldSite.httpOnly ?? []).map((x) => `site.json lets another address go without https: ${x}`),
   ];
 }

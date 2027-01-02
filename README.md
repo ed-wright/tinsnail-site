@@ -26,7 +26,7 @@ GitHub checks every page at each change: accessibility, the company's details, n
 
 - `brands/` shows every invented sponsor, team, driver and product of the game, for anyone who asks whether they are real, such as Apple. It has to stay plain and true: no jokes of its own, and what is real is named at its end. After a change to `unreal/Art/marks` or to the tins of the workshop (`unreal/Art/workshop/room/prints.py`) in the game, change this page too.
 - The front page treats the same firms as if they were real: the boards below the second picture, a sponsor for each car (`data-ad`), the adverts under "A word from our sponsors" and two of the weather captions. The adverts give no address, number or price, and a line below them says that the firms are made up.
-- `assets/brands/` has their logos, drawn by the game's own code. The scripts are in `website-marketing/brands` in the project's files.
+- `assets/brands/` has their logos, drawn in the game's repository from the same outlines as its cars, boards and tins. Never draw or change one here: run `node unreal/Tools/brands.cjs <folder>` there and copy the pictures that the pages use, always with `made-from.json`. The checks compare each picture with it, byte for byte, and fail when a page names a brand that is gone.
 
 ## When the game comes out
 

@@ -144,7 +144,7 @@ footer .brand { font-size: 1.125rem; font-weight: 700; color: #fff; }
 .programme li { display: flex; flex-direction: column; border: 3px solid var(--ink); background: #fffaf0; }
 .programme li:first-child { grid-area: span 2 / span 2; }
 .programme li img { width: 100%; }
-.programme li:first-child img { flex: 1; min-height: 0; object-fit: cover; background: #3b2342; }
+.programme li:first-child img { flex: 1; min-height: 0; object-fit: contain; background: #f4ead4; }
 .programme li p { padding: 10px 14px 12px; font-weight: 700; line-height: 1.35; }
 .programme li:first-child p { font: 400 clamp(1.375rem, 2.6vw, 2.125rem)/1.15 Title, Impact, sans-serif; padding: 16px 20px 18px; }
 .programme .note { margin-top: 26px; }
@@ -158,8 +158,6 @@ footer .brand { font-size: 1.125rem; font-weight: 700; color: #fff; }
 .marks p { font-size: 1rem; line-height: 1.4; }
 .brands .marks p + p { margin-top: 2px; }
 .marks .at { color: #a9c2b6; }
-.brands .after { margin-top: 26px; }
-.small-marks { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
 .boards { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; margin: 22px 0; }
 .brands table { width: 100%; max-width: 860px; border-collapse: collapse; }
 .brands th, .brands td { padding: 9px 16px 9px 0; border-bottom: 1px solid rgb(243 234 211 / .22); text-align: left; vertical-align: top; }
