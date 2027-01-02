@@ -3,6 +3,7 @@
 The website of the game Tin Snail for iPhone and Mac, https://tin-snail.com, served by GitHub Pages from the branch `main`. Plain HTML, nothing to build.
 
 - `index.html` with `assets/home.css` and `assets/home.js` is the front page, which shows the game to people. It is the Marketing URL at Apple.
+- `404.html` is what GitHub Pages shows for an address that isn't there.
 - `support/`, `privacy/` and `licences/` share `assets/style.css`. Apple and Epic link to them, so their addresses must stay.
 
 ## The front page
@@ -12,6 +13,12 @@ The website of the game Tin Snail for iPhone and Mac, https://tin-snail.com, ser
 - `assets/cars/` are the game's garage pictures (archive marks-10), by number (`42b` is the second car 42), `assets/circuits/` its table models by the circuit's id. Names, texts and lengths come from `Content/Data/Menus.json`.
 - Nothing is loaded from other servers: the privacy page says so.
 - Name the App Store and the Epic Games Store alike, also when links to buy the game come.
+
+## The made-up brands
+
+- `brands/` shows every invented sponsor, team, driver and product of the game, for anyone who asks whether they are real, such as Apple. It has to stay plain and true: no jokes of its own, and what is real is named at its end. After a change to `unreal/Art/marks` or to the tins of the workshop (`unreal/Art/workshop/room/prints.py`) in the game, change this page too.
+- The front page treats the same firms as if they were real: the boards below the second picture, a sponsor for each car (`data-ad`), the adverts under "A word from our sponsors" and two of the weather captions. The adverts give no address, number or price, and a line below them says that the firms are made up.
+- `assets/brands/` has their logos, drawn by the game's own code. The scripts are in `website-marketing/brands` in the project's files.
 
 ## When the game comes out
 

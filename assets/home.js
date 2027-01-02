@@ -34,6 +34,7 @@
     show($('car'), at + '.webp', `${at}-s.webp 800w, ${at}.webp 1600w`, `Car ${car.n} of ${car.team} in the workshop`);
     $('team').textContent = car.team;
     $('who').textContent = car.who;
+    $('ad').textContent = car.ad;
   });
 
   choose('.list', (track, button) => {
